@@ -1,0 +1,21 @@
+﻿.Main-block-arrays{
+    display:flex;
+    flex-direction:row;
+    padding:5px;
+}
+.Block-BubbleSort{
+    display:grid;
+    
+}
+.Block-InsertionSort {
+    display: grid;
+    padding-left: 10px;
+}
+.Block-SelectionSort {
+    display: grid;
+    padding-left: 10px;
+}
+.Block-QuickSort {
+    display: grid;
+    padding-left: 10px;
+}

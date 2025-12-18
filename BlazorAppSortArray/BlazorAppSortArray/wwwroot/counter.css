@@ -1,0 +1,94 @@
+﻿.Total-main-unit{
+    display:flex;
+    flex-direction:row;
+}
+
+.Main-unit {
+    display: grid;
+    justify-content: left;
+    align-content: center;
+    width: 100%;
+}
+.Count-input {
+    background-color: aliceblue;
+    display: inline-block;
+}
+.Count-total-table{
+    background-color:beige;
+    display:grid;
+    
+}
+.Count-contents-table{
+    background-color:aqua;
+    display:flex;
+    justify-content:center;
+    align-content:center;
+}
+.Count-table{
+    background-color:aquamarine;
+}
+.table-1{
+    background-color:bisque;
+/*    width:50%;*/
+    }
+th, td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+tr:hover {
+    background-color: coral;
+}
+tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+th{
+    height:50px;
+}
+.table-head {
+    background-color: antiquewhite;
+    
+}
+.table-body{
+
+}
+.total-add {
+    background-color: aquamarine;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-content: center;
+    padding:15px;
+}
+.Count-Edit {
+    background-color: aquamarine;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-content: center;
+    padding: 15px;
+}
+.Count-add {
+   
+}
+.count-add-id{
+    
+}
+.count-add-name {
+    padding-left: 5px;
+}
+.count-add-description {
+    padding-left: 5px;
+}
+.button-add {
+    padding-left: 5px;
+}
+.Count-edit-Description {
+    padding-left: 5px;
+}
+.Count-edit-id {
+    padding-left: 5px;
+}
+.Count-edit-name {
+    padding-left: 5px;
+}

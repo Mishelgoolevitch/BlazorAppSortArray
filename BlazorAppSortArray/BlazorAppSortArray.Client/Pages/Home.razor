@@ -1,0 +1,281 @@
+﻿@page "/"
+
+
+@rendermode InteractiveServer
+@using Microsoft.AspNetCore.Components
+@using System.Diagnostics
+
+<div class="Main-block-arrays">
+    <div class="Block-BubbleSort">
+        <button @onclick="Generate">Вывести элементы массива</button>
+        @if (randomArrayBubble != null)
+        {
+            <button @onclick="SortArrayBubble">Отсортировать Bubble</button>
+            <p>Время сортировки Bubble: @sortTimeBubble milliseconds</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Индекс</th>
+                        <th>Элемент</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (int i = 0; i < randomArrayBubble.Length; i++)
+                    {
+                        <tr>
+                            <td>@i</td>
+                            <td>@randomArrayBubble[i]</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+    <div class="Block-InsertionSort">
+        @if (randomArrayInsertion != null)
+        {
+            <button @onclick="SortArrayInsertion">Отсортировать Insertion</button>
+            <p>Время сортировки Insertion: @sortTimeInsertion milliseconds</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Индекс</th>
+                        <th>Элемент</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (int i = 0; i < randomArrayInsertion.Length; i++)
+                    {
+                        <tr>
+                            <td>@i</td>
+                            <td>@randomArrayInsertion[i]</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+    <div class="Block-SelectionSort">
+        @if (randomArraySelection != null)
+        {
+            <button @onclick="SortArraySelection">Отсортировать Selection</button>
+            <p>Время сортировки Selection: @sortTimeSelection milliseconds</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Индекс</th>
+                        <th>Элемент</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (int i = 0; i < randomArraySelection.Length; i++)
+                    {
+                        <tr>
+                            <td>@i</td>
+                            <td>@randomArraySelection[i]</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+    <div class="Block-QuickSort">
+        @if (randomArrayQuick != null)
+        {
+            <button @onclick="SortArrayQuick">Отсортировать Quick</button>
+            <p>Время сортировки Quick: @sortTimeQuick milliseconds</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Индекс</th>
+                        <th>Элемент</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (int i = 0; i < randomArrayQuick.Length; i++)
+                    {
+                        <tr>
+                            <td>@i</td>
+                            <td>@randomArrayQuick[i]</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>
+@code {
+
+    int[]? randomArrayBubble;
+    int[]? randomArrayInsertion;
+    int[]? randomArraySelection;
+    int[]? randomArrayQuick;
+    long sortTimeBubble = 0;
+    long sortTimeInsertion = 0;
+    long sortTimeSelection = 0;
+    long sortTimeQuick = 0;
+
+
+    private void SortArrayInsertion()
+    {
+        if (randomArrayInsertion != null)
+        {
+            var watch = Stopwatch.StartNew();
+            InsertionSort(randomArrayInsertion);
+            watch.Stop();
+            sortTimeInsertion = watch.ElapsedMilliseconds;
+            StateHasChanged();
+        }
+    }
+    private void SortArrayBubble()
+    {
+        if (randomArrayBubble != null)
+        {
+            var watch = Stopwatch.StartNew();
+            BubbleSort(randomArrayBubble);
+            watch.Stop();
+            sortTimeBubble = watch.ElapsedMilliseconds;
+            StateHasChanged();
+        }
+    }
+    private void SortArraySelection()
+    {
+        if (randomArraySelection != null)
+        {
+            var watch = Stopwatch.StartNew();
+            SelectionSort(randomArraySelection);
+            watch.Stop();
+            sortTimeSelection = watch.ElapsedMilliseconds;
+            StateHasChanged();
+        }
+    }
+    private void SortArrayQuick()
+    {
+        if (randomArrayQuick != null)
+        {
+            var watch = Stopwatch.StartNew();
+            QuickSort(randomArrayQuick, 0, randomArrayQuick.Length - 1);
+            watch.Stop();
+            sortTimeQuick = watch.ElapsedMilliseconds;
+            StateHasChanged();
+        }
+    }
+    public void InsertionSort(int[] arr)
+    {
+        int n = arr.Length;
+        for (int i = 1; i < n; i++)
+        {
+            int key = arr[i];
+            int j = i - 1;
+
+            // Перемещаем элементы, которые больше key, на одну позицию вперед
+            while (j >= 0 && arr[j] > key)
+            {
+                arr[j + 1] = arr[j];
+                j--;
+            }
+            arr[j + 1] = key;
+        }
+    }
+
+    public void BubbleSort(int[] arr)
+    {
+        int n = arr.Length;
+        for (int i = 0; i < n - 1; i++)
+        {
+            for (int j = 0; j < n - i - 1; j++)
+            {
+                if (arr[j] > arr[j + 1])
+                {
+                    // Меняем элементы местами
+                    int temp = arr[j];
+                    arr[j] = arr[j + 1];
+                    arr[j + 1] = temp;
+                }
+            }
+        }
+    }
+
+    public void SelectionSort(int[] arr)
+    {
+        int n = arr.Length;
+        for (int i = 0; i < n - 1; i++)
+        {
+            // Находим минимальный элемент в неотсортированной части массива
+            int minIndex = i;
+            for (int j = i + 1; j < n; j++)
+            {
+                if (arr[j] < arr[minIndex])
+                {
+                    minIndex = j;
+                }
+            }
+
+            // Меняем местами минимальный элемент и текущий элемент
+            int temp = arr[minIndex];
+            arr[minIndex] = arr[i];
+            arr[i] = temp;
+        }
+    }
+
+    public void QuickSort(int[] arr, int low, int high)
+    {
+        if (low < high)
+        {
+            // Находим индекс разделителя
+            int pivotIndex = Partition(arr, low, high);
+
+            // Рекурсивно сортируем левую и правую части
+            QuickSort(arr, low, pivotIndex - 1);
+            QuickSort(arr, pivotIndex + 1, high);
+        }
+    }
+
+    public int Partition(int[] arr, int low, int high)
+    {
+        int pivot = arr[high];
+        int i = low - 1;
+
+        for (int j = low; j < high; j++)
+        {
+            if (arr[j] < pivot)
+            {
+                i++;
+                // Меняем элементы местами
+                int temp = arr[i];
+                arr[i] = arr[j];
+                arr[j] = temp;
+            }
+        }
+
+        // Меняем местами опорный элемент с элементом после i
+        int tempPivot = arr[i + 1];
+        arr[i + 1] = arr[high];
+        arr[high] = tempPivot;
+
+        return i + 1;
+    }
+
+    private void Generate()
+    {
+        int size = 5000;
+        randomArrayBubble = GenerateRandomArray(size);
+        randomArrayInsertion = GenerateRandomArray(size);
+        randomArraySelection = GenerateRandomArray(size);
+        randomArrayQuick = GenerateRandomArray(size);
+        StateHasChanged();
+    }
+
+    static int[] GenerateRandomArray(int size)
+    {
+        Random random = new Random();
+        int[] array = new int[size];
+
+        for (int i = 0; i < size; i++)
+        {
+            array[i] = random.Next(1, 1010);
+        }
+
+        return array;
+    }
+}
